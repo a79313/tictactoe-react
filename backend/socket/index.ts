@@ -10,10 +10,11 @@ mongoose
   .then(() => console.log("✅ MongoDB connected"))
   .catch(err => console.error("❌ MongoDB error:", err));
 
-interface Player {
+interface Player  {
   id: string;
   name: string;
-}
+  currentWins: number;
+};
 
 interface GameState {
   turn: "X" | "O";
@@ -40,7 +41,7 @@ io.on("connection", socket => {
     });
 
   socket.on("createRoom", ({ roomId, playerName }) => {
-    rooms[roomId] = [{ id: socket.id, name: playerName }];
+    rooms[roomId] = [{ id: socket.id, name: playerName, currentWins: 0 }];
     boards[roomId] = Array(9).fill(null);
     gameStates[roomId] = { turn: "X", over: false };
     socket.join(roomId);
@@ -51,7 +52,7 @@ io.on("connection", socket => {
     if (!players) return socket.emit("noSuchRoom");
     if (players.length >= 2) return socket.emit("roomFull");
 
-    players.push({ id: socket.id, name: playerName });
+    players.push({ id: socket.id, name: playerName, currentWins: 0 });
     socket.join(roomId);
 
     io.to(roomId).emit("playersReady", { players });
@@ -81,14 +82,17 @@ io.on("connection", socket => {
 
       const winner = players[winnerSymbol === "X" ? 0 : 1];
       const loser = players[winnerSymbol === "X" ? 1 : 0];
+      winner.currentWins += 1;
 
       await addWin(winner.name);
       await addLoss(loser.name);
 
       emitBoard(roomId);
       io.to(roomId).emit("gameOver", {
+        
         winner: winner.name,
         loser: loser.name,
+        players,
       });
       return;
     }
@@ -108,18 +112,24 @@ io.on("connection", socket => {
   });
 
   socket.on("acceptRematch", () => {
-    const roomId = getRoomId();
-    if (!roomId) return;
+  const roomId = getRoomId();
+  if (!roomId) return;
 
-    rematchVotes[roomId].add(socket.id);
+  rematchVotes[roomId] ??= new Set();
+  rematchVotes[roomId].add(socket.id);
 
-    if (rematchVotes[roomId].size === 2) {
-      rematchVotes[roomId].clear();
-      boards[roomId] = Array(9).fill(null);
-      gameStates[roomId] = { turn: "X", over: false };
-      emitBoard(roomId);
-    }
-  });
+  if (rematchVotes[roomId].size === 2) {
+    rematchVotes[roomId].clear();
+
+    boards[roomId] = Array(9).fill(null);
+    gameStates[roomId] = { turn: "X", over: false };
+
+    io.to(roomId).emit("startRematch", {
+      board: boards[roomId],
+      turn: gameStates[roomId].turn,
+    });
+  }
+});
 
   socket.on("declineRematch", () => {
     const roomId = getRoomId();

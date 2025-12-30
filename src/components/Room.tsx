@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { io, Socket } from "socket.io-client";
 import { useLocation, useParams } from "react-router-dom";
+import { set } from "react-hook-form";
+
 
 interface BoardState {
   board: (string | null)[];
   turn: "X" | "O";
 }
 
-interface GameOverState {
-  winner: string;
-  loser: string;
-}
+
 
 interface LocationState {
   user: { username: string };
@@ -24,7 +23,7 @@ export default function Room() {
   const { user, action, symbol: initialSymbol } = location.state as LocationState;
   
   const socketRef = useRef<Socket | null>(null);
-  const [players, setPlayers] = useState<{ id: string; name: string }[] | null>(null);
+  const [players, setPlayers] = useState<{ id: string; name: string, currentWins: number }[] | null>(null);
   const [board, setBoard] = useState<(string | null)[]>(Array(9).fill(null));
   const [turn, setTurn] = useState<"X" | "O">("X");
   const [symbol, setSymbol] = useState<"X" | "O">(initialSymbol);
@@ -32,6 +31,9 @@ export default function Room() {
   const [gameOver, setGameOver] = useState(false);
   const [rematchPending, setRematchPending] = useState(false);
   const [incomingRematch, setIncomingRematch] = useState(false);
+  const [userWins, setUserWins] = useState(0);
+  const [opponentWins, setOpponentWins] = useState(0);
+  
 
   useEffect(() => {
     const socket = io("http://localhost:3000");
@@ -60,11 +62,19 @@ export default function Room() {
       setTurn(turn);
     });
 
-    socket.on("gameOver", ({ winner, loser }: GameOverState) => {
+    socket.on("gameOver", ({ winner, loser, players }) => {
       setGameOver(true);
-
-      if (user.username === winner) alert("You win!");
-      else if (user.username === loser) alert("You lose!");
+      
+      
+      
+      if (user.username === winner){
+        alert("You win!");
+        setUserWins(prev => prev + 1);
+      } 
+      else if (user.username === loser){
+        setOpponentWins(prev => prev + 1);
+        alert("You lose!");
+      } 
       else alert("It's a draw!");
     });
 
@@ -136,8 +146,9 @@ const opponent =
     <div style={{ padding: "20px" }}>
       <h2>Room: {roomId}</h2>
       <p>
-  {user?.username + ":" + symbol  } vs {opponent?.name ? opponent.name + ":" + (symbol === "X" ? "O" : "X") : "waiting for opponent..."}
+  {user?.username + ":" + symbol  }  {opponent?.name ? opponent.name + ":" + (symbol === "X" ? "O" : "X")  : "waiting for opponent..."}
 </p>
+<p> Wins - You: {userWins} Opponent: {opponentWins} </p>
       {/* <p>
         Player: {user.username} | Your Symbol: {symbol} | Turn: {turn}
       </p> */}
