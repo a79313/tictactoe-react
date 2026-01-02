@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import User from '../models/User.js';
 import { auth } from '../middleware/auth.js';
+import FriendRequest from '../models/FriendRequest.js';
 
 import { addWin } from "../services/userStats.js";
 import { get } from 'node:http';
@@ -26,6 +27,69 @@ router.get('/deleteUsers', async (req, res, next) => {
     next(err);
   }
 });
+
+router.get('/search', auth, async (req, res) => {
+  try {
+    const q = (req.query.q || '').trim();
+    const currentUserId = req.user.id;
+
+    if (q.length < 2) {
+      return res.json([]);
+    }
+
+    const users = await User.find(
+      {
+        username: { $regex: `^${q}`, $options: 'i' },
+        _id: { $ne: currentUserId },
+      },
+      { username: 1, wins: 1, losses: 1 }
+    )
+      .limit(10)
+      .lean();
+
+    if (!users.length) return res.json([]);
+
+    const userIds = users.map(u => u._id);
+
+    const currentUser = await User.findById(currentUserId, { friends: 1 }).lean();
+
+    const friendsSet = new Set(
+      (currentUser.friends || []).map(id => id.toString())
+    );
+
+    const requests = await FriendRequest.find({
+      $or: [
+        { requester: currentUserId, recipient: { $in: userIds } },
+        { recipient: currentUserId, requester: { $in: userIds } },
+      ],
+      status: 1,
+    }).lean();
+
+    const sentSet = new Set();
+    const receivedSet = new Set();
+
+    for (const r of requests) {
+      if (r.requester.toString() === currentUserId) {
+        sentSet.add(r.recipient.toString());
+      } else {
+        receivedSet.add(r.requester.toString());
+      }
+    }
+
+    res.json(
+      users.map(u => ({
+        ...u,
+        isFriend: friendsSet.has(u._id.toString()),
+        requestSent: sentSet.has(u._id.toString()),
+        requestReceived: receivedSet.has(u._id.toString()),
+      }))
+    );
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+
 
 router.get('/getUsers', async (req, res) => {
   try {
@@ -58,6 +122,23 @@ router.put('/updateWins', async (req, res) => {
     });
   } catch (err) {
     res.status(400).json({ error: err.message });
+  }
+});
+router.get('/friends', auth, async (req, res) => {
+  try {
+    const userId = req.user.id;
+
+    const user = await User.findById(userId)
+      .populate('friends', 'username wins losses')
+      .lean();
+
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+
+    res.json(user.friends || []);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 });
 

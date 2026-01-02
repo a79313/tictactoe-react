@@ -12,11 +12,13 @@ export const auth = async (req, res, next) => {
 
     const payload = await verify(token);
 
-    if (!payload) {
+    if (!payload?.id) {
       return res.status(401).json({ error: 'Invalid token' });
     }
 
-    req.userId = payload.id;
+    // ✅ FIX HERE
+    req.user = { id: payload.id };
+
     next();
   } catch (err) {
     return res.status(401).json({ error: 'Unauthorized' });

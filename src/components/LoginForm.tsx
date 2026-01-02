@@ -37,6 +37,8 @@ function LoginForm() {
         headers: {
           'Content-Type': 'application/json',
         },
+        withCredentials: true,
+        
       });
 
       console.log('✅ Auth response:', res.data);

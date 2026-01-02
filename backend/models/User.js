@@ -1,15 +1,14 @@
 import mongoose from 'mongoose';
 
-const userSchema = new mongoose.Schema({
+const { Schema } = mongoose;
+
+const UserSchema = new Schema({
   username: { type: String, required: true, unique: true },
-  hash: { type: String, required: true },
-  salt: { type: String, required: true },
-  wins: { type: Number, default: 0 },
-  losses: { type: Number, default: 0 },
+  hash: String,
+  salt: String,
+  wins: Number,
+  losses: Number,
+  friends: [{ type: Schema.Types.ObjectId, ref: 'User' }],
 });
 
-userSchema.index({ wins: -1, _id: 1 });
-
-const User = mongoose.model('User', userSchema);
-
-export default User;
+export default mongoose.model('User', UserSchema);

@@ -63,9 +63,12 @@ router.post('/login', async (req, res) => {
 
     const token = await sign(user._id.toString());
     res.setHeader('Set-Cookie', generateCookie(token, 'auth_token'));
+    
+
 
     res.json({
       user: { username: user.username, wins: user.wins, losses: user.losses },
+      
     });
   } catch (err) {
     console.error('Login error:', err);
