@@ -1,10 +1,10 @@
-// components/IncomingFriendRequests.tsx
 import { useEffect, useState } from 'react';
 import {
   getPendingFriendRequests,
   acceptFriendRequest,
   rejectFriendRequest,
 } from '../api/friends.ts';
+import './IncomingFriendRequests.css';
 
 type FriendRequest = {
   _id: string;
@@ -47,45 +47,38 @@ export default function IncomingFriendRequests() {
     }
   };
 
-  if (loading) return <p>Loading friend requests…</p>;
-  if (!requests.length) return <p>No incoming friend requests</p>;
+  if (loading) return <p className="req-state">Loading friend requests…</p>;
+  if (!requests.length) return <p className="req-state">No incoming friend requests</p>;
 
   return (
-    <div style={{ maxWidth: 400 }}>
-      <h3>Incoming Friend Requests</h3>
-
+    <div className="req-list">
       {requests.map(r => (
-        <div
-          key={r._id}
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            padding: 8,
-            borderBottom: '1px solid #ddd',
-          }}
-        >
-          <div>
-            <strong>{r.requester.username}</strong>
+        <div key={r._id} className="req-row">
+          <div className="req-left">
+            <strong className="req-name">{r.requester.username}</strong>
+
             {r.requester.wins !== undefined && (
-              <div style={{ fontSize: 12, opacity: 0.7 }}>
+              <div className="req-meta">
                 {r.requester.wins}W / {r.requester.losses}L
               </div>
             )}
           </div>
 
-          <div style={{ display: 'flex', gap: 6 }}>
+          <div className="req-actions">
             <button
+              className="req-btn req-btn-accept"
               disabled={acting === r._id}
               onClick={() => accept(r._id)}
             >
-              Accept
+              {acting === r._id ? '...' : 'Accept'}
             </button>
+
             <button
+              className="req-btn req-btn-reject"
               disabled={acting === r._id}
               onClick={() => reject(r._id)}
             >
-              Reject
+              {acting === r._id ? '...' : 'Reject'}
             </button>
           </div>
         </div>

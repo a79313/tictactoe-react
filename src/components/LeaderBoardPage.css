@@ -1,0 +1,168 @@
+/* LeaderboardPage.css */
+/* Uses variables from index.css: --primary, --secondary, --dark */
+
+.leaderboard-page {
+  min-height: calc(100vh - 60px);
+  padding: 28px 16px;
+  background: #0b141b; /* same family as login page */
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+/* subtle 3x3 board lines background */
+.leaderboard-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  --board: min(640px, 92vw);
+  --line: rgba(239, 233, 231, 0.10);
+
+  background:
+    radial-gradient(var(--board) var(--board) at 50% 42%, rgba(239,233,231,0.06), transparent 62%),
+
+    /* vertical */
+    linear-gradient(to right,
+      transparent 0,
+      transparent calc(50% - var(--board)/2 + var(--board)/3),
+      var(--line) 0,
+      var(--line) calc(50% - var(--board)/2 + var(--board)/3 + 2px),
+      transparent 0,
+      transparent calc(50% - var(--board)/2 + (2 * var(--board))/3),
+      var(--line) 0,
+      var(--line) calc(50% - var(--board)/2 + (2 * var(--board))/3 + 2px),
+      transparent 0
+    ),
+
+    /* horizontal */
+    linear-gradient(to bottom,
+      transparent 0,
+      transparent calc(50% - var(--board)/2 + var(--board)/3),
+      var(--line) 0,
+      var(--line) calc(50% - var(--board)/2 + var(--board)/3 + 2px),
+      transparent 0,
+      transparent calc(50% - var(--board)/2 + (2 * var(--board))/3),
+      var(--line) 0,
+      var(--line) calc(50% - var(--board)/2 + (2 * var(--board))/3 + 2px),
+      transparent 0
+    );
+
+  opacity: 0.95;
+}
+
+.leaderboard-container {
+  width: min(720px, 100%);
+  position: relative;
+  z-index: 1;
+}
+
+.leaderboard-header {
+  margin-bottom: 14px;
+}
+
+.leaderboard-title {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+}
+
+.leaderboard-subtitle {
+  margin: 6px 0 0;
+  color: rgba(239, 233, 231, 0.75);
+  font-size: 14px;
+}
+
+.leaderboard-card {
+  background: rgba(13, 24, 33, 0.92); /* --dark-ish */
+  border: 1px solid rgba(239, 233, 231, 0.16);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Table */
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.leaderboard-table thead {
+  background: rgba(239, 233, 231, 0.06);
+}
+
+.leaderboard-table th {
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(239, 233, 231, 0.78);
+  border-bottom: 1px solid rgba(239, 233, 231, 0.14);
+}
+
+.leaderboard-table tbody td {
+  padding: 12px 14px;
+  border-top: 1px solid rgba(239, 233, 231, 0.10);
+  color: rgba(239, 233, 231, 0.88);
+}
+
+.leaderboard-table tbody tr:hover {
+  background: rgba(239, 233, 231, 0.06);
+}
+
+.col-rank {
+  width: 56px;
+}
+
+.col-wins {
+  width: 110px;
+  text-align: right;
+}
+
+.rank {
+  color: rgba(239, 233, 231, 0.70);
+}
+
+.player {
+  font-weight: 750;
+}
+
+.wins {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: var(--secondary);
+}
+
+/* top 3 highlight (optional, subtle) */
+.leaderboard-table tbody tr:nth-child(1) .wins {
+  color: var(--primary);
+}
+.leaderboard-table tbody tr:nth-child(2) .wins,
+.leaderboard-table tbody tr:nth-child(3) .wins {
+  color: rgba(59, 166, 255, 0.85);
+}
+
+.empty {
+  padding: 18px 14px !important;
+  color: rgba(239, 233, 231, 0.72);
+}
+
+/* loading/error states */
+.leaderboard-state {
+  min-height: calc(100vh - 60px);
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+  background: #0b141b;
+  color: rgba(239, 233, 231, 0.86);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.leaderboard-error {
+  color: #ff6b7a;
+}

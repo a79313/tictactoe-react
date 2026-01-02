@@ -1,97 +1,239 @@
-.home {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 24px;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-}
+/* Home.css */
+/* uses variables from index.css: --primary, --secondary, --dark */
 
-.home h1 {
-  margin-bottom: 16px;
-}
-
-.user-bar {
+.home-page {
+  min-height: calc(100vh - 60px);
+  padding: 22px 16px 34px;
+  background: #0b141b;
+  position: relative;
+  overflow: hidden;
   display: flex;
-  gap: 12px;
-  align-items: center;
-  margin-bottom: 24px;
+  justify-content: center;
 }
 
-.user-bar input {
-  padding: 6px 10px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  background: #f7f7f7;
+/* board lines: keep them, but make them less distracting */
+.home-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  --board: min(780px, 92vw);
+  --line: rgba(239, 233, 231, 0.06);
+
+  background:
+    radial-gradient(var(--board) var(--board) at 50% 28%, rgba(239,233,231,0.05), transparent 62%),
+
+    linear-gradient(to right,
+      transparent 0,
+      transparent calc(50% - var(--board)/2 + var(--board)/3),
+      var(--line) 0,
+      var(--line) calc(50% - var(--board)/2 + var(--board)/3 + 1px),
+      transparent 0,
+      transparent calc(50% - var(--board)/2 + (2 * var(--board))/3),
+      var(--line) 0,
+      var(--line) calc(50% - var(--board)/2 + (2 * var(--board))/3 + 1px),
+      transparent 0
+    ),
+
+    linear-gradient(to bottom,
+      transparent 0,
+      transparent calc(50% - var(--board)/2 + var(--board)/3),
+      var(--line) 0,
+      var(--line) calc(50% - var(--board)/2 + var(--board)/3 + 1px),
+      transparent 0,
+      transparent calc(50% - var(--board)/2 + (2 * var(--board))/3),
+      var(--line) 0,
+      var(--line) calc(50% - var(--board)/2 + (2 * var(--board))/3 + 1px),
+      transparent 0
+    );
+
+  opacity: 0.9;
 }
 
-.actions {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 24px;
+.home-container {
+  width: min(980px, 100%);
+  position: relative;
+  z-index: 1;
 }
 
-.actions button {
-  padding: 8px 14px;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  background: #2563eb;
-  color: white;
-  font-weight: 500;
-}
-
-.actions button:hover {
-  background: #1e4fd8;
-}
-
-.join-game {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 32px;
-}
-
-.join-game input {
-  padding: 8px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  flex: 1;
-}
-
-.join-game button {
-  padding: 8px 14px;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  background: #16a34a;
-  color: white;
-}
-
-.join-game button:hover {
-  background: #12823b;
-}
-
-.section {
-  margin-top: 32px;
-}
-
-.section h2 {
+/* header hierarchy: tighter + cleaner */
+.home-header {
   margin-bottom: 12px;
+  text-align: center;
 }
 
+.home-title {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+}
+
+.home-subtitle {
+  margin: 6px 0 0;
+  color: rgba(239, 233, 231, 0.72);
+  font-size: 14px;
+}
+
+/* cards */
+.home-card {
+  background: rgba(13, 24, 33, 0.92);
+  border: 1px solid rgba(239, 233, 231, 0.14);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+}
+
+.home-card--compact {
+  padding: 14px;
+}
+
+/* top action panel layout */
+.home-top {
+  display: grid;
+  gap: 12px;
+}
+
+/* user bar */
+.user-bar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.user-label {
+  color: rgba(239, 233, 231, 0.7);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* join layout */
+.join-game {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+/* inputs (also styles UserSearch input if it has no class) */
+.home-input,
+.home-card input[type="text"],
+.home-card input[type="search"] {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+
+  background: rgba(239, 233, 231, 0.06);
+  border: 1px solid rgba(239, 233, 231, 0.16);
+
+  color: var(--secondary);
+  outline: none;
+}
+
+.home-input::placeholder,
+.home-card input::placeholder {
+  color: rgba(239, 233, 231, 0.55);
+}
+
+.home-input:focus,
+.home-card input:focus {
+  border-color: rgba(59, 166, 255, 0.85);
+  box-shadow: 0 0 0 3px rgba(59, 166, 255, 0.22);
+  background: rgba(239, 233, 231, 0.08);
+}
+
+/* buttons */
+.home-btn,
+.home-card button {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+
+  border: 1px solid rgba(239, 233, 231, 0.16);
+  background: rgba(239, 233, 231, 0.06);
+
+  color: rgba(239, 233, 231, 0.88);
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 140ms ease, transform 120ms ease, filter 140ms ease;
+}
+
+.home-btn:hover,
+.home-card button:hover {
+  background: rgba(239, 233, 231, 0.10);
+}
+
+.home-btn:active,
+.home-card button:active {
+  transform: translateY(1px);
+}
+
+.home-btn:focus-visible,
+.home-card button:focus-visible {
+  outline: 3px solid rgba(59, 166, 255, 0.22);
+  outline-offset: 2px;
+}
+
+/* primary button */
+.home-btn-primary {
+  background: var(--primary);
+  border-color: rgba(13, 24, 33, 0.25);
+  color: var(--dark);
+}
+
+.home-btn-primary:hover {
+  filter: brightness(0.95);
+  background: var(--primary);
+}
+
+/* sections */
+.section {
+  margin-top: 14px;
+}
+
+.section-title {
+  margin: 0 0 10px;
+  color: rgba(239, 233, 231, 0.86);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+}
+
+.card-title {
+  margin: 0 0 10px;
+  color: rgba(239, 233, 231, 0.86);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+/* social grid */
 .social-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: 12px;
 }
 
-.card {
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  padding: 16px;
-  background: #fff;
-}
-
-@media (max-width: 700px) {
+@media (min-width: 860px) {
   .social-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* make top panel tighter on desktop */
+  .home-top {
     grid-template-columns: 1fr;
   }
+}
+
+/* state */
+.home-state {
+  min-height: calc(100vh - 60px);
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+  background: #0b141b;
+  color: rgba(239, 233, 231, 0.86);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }

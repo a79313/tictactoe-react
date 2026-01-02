@@ -1,5 +1,21 @@
+:root {
+  --primary: #3ba6ff;
+  --secondary: #efe9e7;
+  --dark: #0d1821;
+
+  /* extra (still minimal) */
+  --bg: #070a12;
+  --surface: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #eaf0ff;
+  --muted: rgba(234, 240, 255, 0.72);
+  --focus: rgba(59, 166, 255, 0.35);
+}
+
+
 *{
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+

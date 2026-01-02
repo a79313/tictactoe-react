@@ -1,0 +1,87 @@
+/* IncomingFriendRequests.css */
+
+.req-list {
+  display: grid;
+}
+
+.req-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 0;
+  border-top: 1px solid rgba(239, 233, 231, 0.10);
+}
+
+.req-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.req-left {
+  min-width: 0;
+}
+
+.req-name {
+  display: block;
+  color: rgba(239, 233, 231, 0.9);
+  font-weight: 800;
+}
+
+.req-meta {
+  margin-top: 2px;
+  font-size: 12px;
+  color: rgba(239, 233, 231, 0.70);
+  font-variant-numeric: tabular-nums;
+}
+
+.req-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* buttons */
+.req-btn {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+
+  border: 1px solid rgba(239, 233, 231, 0.18);
+  background: rgba(239, 233, 231, 0.06);
+
+  color: rgba(239, 233, 231, 0.88);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.req-btn:hover {
+  background: rgba(239, 233, 231, 0.10);
+}
+
+.req-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.req-btn-accept {
+  background: var(--primary);
+  border-color: rgba(13, 24, 33, 0.25);
+  color: var(--dark);
+}
+
+.req-btn-accept:hover {
+  filter: brightness(0.95);
+  background: var(--primary);
+}
+
+/* keep reject neutral but slightly stronger */
+.req-btn-reject {
+  border-color: rgba(239, 233, 231, 0.22);
+}
+
+.req-state {
+  margin: 0;
+  color: rgba(239, 233, 231, 0.72);
+  font-size: 13px;
+}

@@ -8,16 +8,20 @@ import { get } from 'node:http';
 const router = Router();
 
 
-router.get('/leaderboard', auth, async (req, res, next) => {
+router.get('/leaderboard', async (req, res) => {
   try {
     const rows = await User.find({}, { username: 1, wins: 1, _id: 0 })
       .sort({ wins: -1, _id: 1 })
+      .limit(50)
       .lean();
+
     return res.status(200).json({ data: rows });
   } catch (err) {
-    console.log(err.message);
+    console.error(err);
+    return res.status(500).json({ message: 'Failed to load leaderboard' });
   }
 });
+
 
 router.get('/deleteUsers', async (req, res, next) => {
   try {

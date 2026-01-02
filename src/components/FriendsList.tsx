@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getFriends } from '../api/users.js';
+import './FriendsList.css';
 
 type Friend = {
   _id: string;
@@ -8,7 +9,11 @@ type Friend = {
   losses: number;
 };
 
-export default function FriendsList() {
+export default function FriendsList({
+  onInvite,
+}: {
+  onInvite: (friend: Friend) => void;
+}) {
   const [friends, setFriends] = useState<Friend[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -18,27 +23,28 @@ export default function FriendsList() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <p>Loading friends…</p>;
-  if (!friends.length) return <p>No friends yet</p>;
+  if (loading) return <p className="list-state">Loading friends…</p>;
+  if (!friends.length) return <p className="list-state">No friends yet</p>;
 
   return (
-    <div style={{ maxWidth: 400 }}>
-      <h3>Your Friends</h3>
+    <div className="list">
+      {friends.map((f) => (
+        <div key={f._id} className="list-row">
+          <div className="list-left">
+            <strong className="list-name">{f.username}</strong>
+            <span className="list-meta">
+              {f.wins}W / {f.losses}L
+            </span>
+          </div>
 
-      {friends.map(f => (
-        <div
-          key={f._id}
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            padding: 8,
-            borderBottom: '1px solid #ddd',
-          }}
-        >
-          <strong>{f.username}</strong>
-          <span style={{ fontSize: 12, opacity: 0.7 }}>
-            {f.wins}W / {f.losses}L
-          </span>
+          <button
+            className="home-btn"
+            type="button"
+            onClick={() => onInvite(f)}
+            title={`Invite ${f.username} to a game`}
+          >
+            Invite
+          </button>
         </div>
       ))}
     </div>

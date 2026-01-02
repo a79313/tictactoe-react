@@ -1,0 +1,152 @@
+/* Navbar.css */
+/* uses variables from index.css: --primary, --secondary, --dark */
+
+.navbar-container {
+  width: 100vw;
+  height: 60px;
+  background-color: var(--dark);
+  border-bottom: 1px solid rgba(239, 233, 231, 0.16);
+}
+
+/* center content + padding */
+.navbar {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: var(--secondary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.navbar-center-container,
+.navbar-right-container,
+.navbar-left-container {
+  flex: 1;
+  height: 100%;
+}
+
+/* align */
+.navbar-left,
+.navbar-center,
+.navbar-right {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.navbar-left {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.navbar-center {
+  justify-content: center;
+}
+
+.navbar-right {
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Buttons as nav items */
+.nav-item {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+
+  color: rgba(239, 233, 231, 0.86);
+  padding: 8px 12px;
+  border-radius: 10px;
+
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 14px;
+  line-height: 1;
+
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+.nav-item:hover {
+  color: var(--secondary);
+  background: rgba(239, 233, 231, 0.08);
+}
+
+.nav-item:active {
+  transform: translateY(1px);
+}
+
+.nav-item:focus-visible {
+  outline: 3px solid rgba(59, 166, 255, 0.25);
+  outline-offset: 2px;
+}
+
+/* active route */
+.is-active {
+  color: var(--secondary);
+  background: rgba(239, 233, 231, 0.10);
+  border-color: rgba(239, 233, 231, 0.14);
+}
+
+/* Brand button in center */
+.brand {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 10px;
+
+  color: var(--secondary);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  line-height: 1;
+
+  transition: background 140ms ease, transform 120ms ease;
+}
+
+.brand:hover {
+  background: rgba(239, 233, 231, 0.08);
+}
+
+.brand:active {
+  transform: translateY(1px);
+}
+
+/* Primary action (Login) */
+.nav-item-primary {
+  background: var(--primary);
+  color: var(--dark);
+  border-color: rgba(13, 24, 33, 0.25);
+}
+
+.nav-item-primary:hover {
+  filter: brightness(0.95);
+  background: var(--primary);
+}
+
+.nav-item-primary.is-active {
+  /* if you ever make /login active */
+  box-shadow: 0 0 0 3px rgba(59, 166, 255, 0.18);
+}
+
+/* Small screens: hide center brand, keep it left */
+@media (max-width: 520px) {
+  .navbar-center-container {
+    display: none;
+  }
+
+  .navbar-left-container {
+    flex: 0;
+  }
+
+  .navbar-right-container {
+    flex: 1;
+  }
+}
