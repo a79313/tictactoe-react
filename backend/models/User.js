@@ -9,6 +9,10 @@ const UserSchema = new Schema({
   wins: Number,
   losses: Number,
   friends: [{ type: Schema.Types.ObjectId, ref: 'User' }],
+  avatarUrl: {
+    type: String,
+    default: null,
+  },
 });
 
 export default mongoose.model('User', UserSchema);

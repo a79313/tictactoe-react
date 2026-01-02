@@ -1,0 +1,163 @@
+/* UserSearch.css */
+/* uses vars from index.css: --primary, --secondary, --dark */
+
+.us {
+  display: grid;
+  gap: 10px;
+}
+
+.us-top {
+  display: grid;
+  gap: 6px;
+}
+
+.us-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+
+  background: rgba(239, 233, 231, 0.06);
+  border: 1px solid rgba(239, 233, 231, 0.16);
+
+  color: var(--secondary);
+  outline: none;
+}
+
+.us-input::placeholder {
+  color: rgba(239, 233, 231, 0.55);
+}
+
+.us-input:focus {
+  border-color: rgba(59, 166, 255, 0.85);
+  box-shadow: 0 0 0 3px rgba(59, 166, 255, 0.22);
+  background: rgba(239, 233, 231, 0.08);
+}
+
+.us-hint {
+  color: rgba(239, 233, 231, 0.65);
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 16px;
+}
+
+.us-state {
+  margin: 0;
+  color: rgba(239, 233, 231, 0.72);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.us-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  border: 1px solid rgba(239, 233, 231, 0.14);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(239, 233, 231, 0.04);
+}
+
+.us-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 10px 12px;
+  border-top: 1px solid rgba(239, 233, 231, 0.10);
+
+  cursor: pointer;
+}
+
+.us-row:first-child {
+  border-top: 0;
+}
+
+.us-row:hover {
+  background: rgba(239, 233, 231, 0.06);
+}
+
+.us-left {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.us-name {
+  color: rgba(239, 233, 231, 0.92);
+  font-weight: 900;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.us-meta {
+  color: rgba(239, 233, 231, 0.70);
+  font-size: 12px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.us-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Buttons */
+.us-btn {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+
+  border: 1px solid rgba(239, 233, 231, 0.16);
+  background: rgba(239, 233, 231, 0.06);
+
+  color: rgba(239, 233, 231, 0.88);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.us-btn:hover {
+  background: rgba(239, 233, 231, 0.10);
+}
+
+.us-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.us-btn-primary {
+  background: var(--primary);
+  border-color: rgba(13, 24, 33, 0.25);
+  color: var(--dark);
+}
+
+.us-btn-primary:hover {
+  filter: brightness(0.95);
+  background: var(--primary);
+}
+
+/* Pills */
+.pill {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+
+  display: inline-flex;
+  align-items: center;
+
+  font-size: 12px;
+  font-weight: 900;
+
+  border: 1px solid rgba(239, 233, 231, 0.14);
+  background: rgba(239, 233, 231, 0.06);
+  color: rgba(239, 233, 231, 0.82);
+}
+
+.pill-neutral {
+  opacity: 0.95;
+}

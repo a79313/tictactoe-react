@@ -1,0 +1,43 @@
+/* IncomingGameInvites.css */
+/* relies on Home.css for: .section, .section-title, .home-card, .home-btn */
+
+.invite-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 12px 0;
+  border-top: 1px solid rgba(239, 233, 231, 0.10);
+}
+
+.invite-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.invite-row b {
+  color: rgba(239, 233, 231, 0.92);
+  font-weight: 900;
+}
+
+.invite-row code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  font-size: 12px;
+
+  padding: 2px 6px;
+  border-radius: 8px;
+
+  background: rgba(239, 233, 231, 0.08);
+  border: 1px solid rgba(239, 233, 231, 0.14);
+  color: rgba(239, 233, 231, 0.88);
+}
+
+.invite-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* mobile: stack buttons under t*

@@ -12,6 +12,10 @@
   --focus: rgba(59, 166, 255, 0.35);
 }
 
+input::placeholder { opacity: 0; }
+input:focus::placeholder { opacity: 1; }
+
+
 
 *{
   margin: 0;

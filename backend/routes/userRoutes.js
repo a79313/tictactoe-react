@@ -2,6 +2,7 @@ import { Router } from 'express';
 import User from '../models/User.js';
 import { auth } from '../middleware/auth.js';
 import FriendRequest from '../models/FriendRequest.js';
+import avatarRoutes from './avatarRoutes.js';
 
 import { addWin } from "../services/userStats.js";
 import { get } from 'node:http';
@@ -145,5 +146,5 @@ router.get('/friends', auth, async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
-
+router.use('/', avatarRoutes);
 export default router;

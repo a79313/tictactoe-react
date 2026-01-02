@@ -1,14 +1,14 @@
-import { useEffect, useState } from "react";
-import { searchUsers } from "../api/users";
-import { sendFriendRequest } from "../api/users";
-import type { SearchUser } from "../api/users";
+import { useEffect, useState } from 'react';
+import { searchUsers, sendFriendRequest } from '../api/users';
+import type { SearchUser } from '../api/users';
+import './UserSearch.css';
 
 interface Props {
   onSelect: (user: SearchUser) => void;
 }
 
 export default function UserSearch({ onSelect }: Props) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchUser[]>([]);
   const [loading, setLoading] = useState(false);
   const [sending, setSending] = useState<string | null>(null);
@@ -37,14 +37,9 @@ export default function UserSearch({ onSelect }: Props) {
   const handleAddFriend = async (userId: string) => {
     try {
       setSending(userId);
-      console.log("Sending friend request to:", userId);
       await sendFriendRequest(userId);
 
-      setResults(prev =>
-        prev.map(u =>
-          u._id === userId ? { ...u, requestSent: true } : u
-        )
-      );
+      setResults(prev => prev.map(u => (u._id === userId ? { ...u, requestSent: true } : u)));
     } catch (err) {
       console.error(err);
     } finally {
@@ -53,60 +48,59 @@ export default function UserSearch({ onSelect }: Props) {
   };
 
   const renderAction = (user: SearchUser) => {
-    if (user.isFriend) return <span>Friends</span>;
-    if (user.requestSent) return <span>Pending</span>;
-    if (user.requestReceived) return <span>Respond</span>;
+    if (user.isFriend) return <span className="pill pill-neutral">Friends</span>;
+    if (user.requestSent) return <span className="pill pill-neutral">Pending</span>;
+    if (user.requestReceived) return <span className="pill pill-neutral">Respond</span>;
 
     return (
       <button
-  disabled={sending === user._id}
-  onClick={e => {
-    e.stopPropagation();
-    handleAddFriend(user._id);
-  }}
->
-        Add Friend
+        className="us-btn us-btn-primary"
+        disabled={sending === user._id}
+        onClick={e => {
+          e.stopPropagation();
+          handleAddFriend(user._id);
+        }}
+      >
+        {sending === user._id ? '...' : 'Add'}
       </button>
     );
   };
 
   return (
-    <div style={{ width: 300 }}>
-      <input
-        placeholder="Search users..."
-        value={query}
-        onChange={e => setQuery(e.target.value)}
-        style={{ width: "100%", padding: 8 }}
-      />
+    <div className="us">
+      
+      <div className="us-top">
+                <span style={{textAlign: 'center'}} className="us-hint">{query.length < 2 ? 'Search users...' : ''}</span>
 
-      {loading && <p>Searching...</p>}
+        <input
+          className="us-input"
+          placeholder="Search users..."
+          value={query}
+          onChange={e => setQuery(e.target.value)}
+        />
+      </div>
+
+      {loading && <p className="us-state">Searching…</p>}
 
       {results.length > 0 && (
-        <ul style={{ border: "1px solid #ccc", marginTop: 4 }}>
-          {results.map(user => (
-            <li
-              key={user._id}
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                padding: 6,
-              }}
-            >
-              <div
-                onClick={() => onSelect(user)}
-                style={{ cursor: "pointer" }}
-              >
-                <strong>{user.username}</strong>{" "}
-                <small>
-                  ({user.wins}W / {user.losses}L)
-                </small>
+        <ul className="us-list">
+          {results.map(u => (
+            <li key={u._id} className="us-row" onClick={() => onSelect(u)}>
+              <div className="us-left">
+                <strong className="us-name">{u.username}</strong>
+                <span className="us-meta">
+                  {u.wins}W / {u.losses}L
+                </span>
               </div>
 
-              {renderAction(user)}
+              <div className="us-right">{renderAction(u)}</div>
             </li>
           ))}
         </ul>
+      )}
+
+      {!loading && query.length >= 2 && results.length === 0 && (
+        <p className="us-state">No users found.</p>
       )}
     </div>
   );

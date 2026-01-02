@@ -94,6 +94,9 @@
 .home-top {
   display: grid;
   gap: 12px;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  justify-content: center;
 }
 
 /* user bar */
@@ -211,10 +214,34 @@
 }
 
 /* social grid */
-.social-grid {
+.home-dashboard {
   display: grid;
   gap: 12px;
 }
+
+@media (min-width: 920px) {
+  .home-dashboard {
+    grid-template-columns: 380px 1fr;
+    align-items: start;
+  }
+}
+
+.home-right {
+  display: grid;
+  gap: 10px;
+}
+
+.home-toast {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(59, 166, 255, 0.30);
+  background: rgba(59, 166, 255, 0.12);
+  color: rgba(239, 233, 231, 0.90);
+  font-weight: 850;
+  font-size: 13px;
+}
+
 
 @media (min-width: 860px) {
   .social-grid {
@@ -222,9 +249,7 @@
   }
 
   /* make top panel tighter on desktop */
-  .home-top {
-    grid-template-columns: 1fr;
-  }
+  
 }
 
 /* state */

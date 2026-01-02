@@ -3,8 +3,16 @@ import { generateCookie } from '../utils/cookie.js';
 import User from '../models/User.js';
 import { CRYPTO } from '../utils/crypto.js';
 import { sign } from '../utils/token.js';
+import { auth } from '../middleware/auth.js';
+import {removeCookie } from '../utils/cookie.js';
+
+const COOKIE_NAME = process.env.COOKIE_NAME || 'auth_token';
 
 const router = express.Router();
+router.post('/logout', (req, res) => {
+  res.setHeader('Set-Cookie', removeCookie(COOKIE_NAME));
+  return res.status(200).json({ ok: true });
+});
 
 // REGISTER
 router.post('/register', async (req, res) => {
@@ -44,7 +52,23 @@ router.post('/register', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+router.get('/me', auth, async (req, res) => {
+  try {
+    const userId = req.user?.id;
+    if (!userId) return res.status(401).json({ error: 'Unauthorized' });
 
+const user = await User.findById(userId)
+  .select('_id username avatarUrl wins losses')
+  .lean();
+    if (!user) return res.status(401).json({ error: 'User not found' });
+
+    return res.json({
+      user: { _id: user._id, username: user.username, avatarUrl: user.avatarUrl, wins: user.wins, losses: user.losses },
+    });
+  } catch (e) {
+    return res.status(500).json({ error: 'Failed to load user' });
+  }
+});
 // LOGIN
 router.post('/login', async (req, res) => {
   try {

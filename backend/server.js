@@ -33,7 +33,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use("/friends", friendsRoutes);
 
+app.use('/uploads', express.static('uploads'));
 
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 3001;
 
 app.listen(PORT, () => console.log(`🚀 Server running on http://localhost:${process.env.PORT}`));

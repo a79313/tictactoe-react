@@ -3,6 +3,7 @@ import { useForm, type SubmitHandler } from 'react-hook-form';
 import { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext'; // ✅ add
 
 type Inputs = {
   password: string;
@@ -12,6 +13,8 @@ type Inputs = {
 
 function LoginForm() {
   const navigate = useNavigate();
+  const { refresh } = useAuth(); // ✅ add
+
   const {
     register,
     handleSubmit,
@@ -25,25 +28,21 @@ function LoginForm() {
     try {
       const endpoint = isLogin ? 'login' : 'register';
 
-      // Remove confirmPassword
       const payload = {
         username: data.username,
         password: data.password,
       };
 
-      console.log('📤 Sending payload:', payload);
-
       const res = await axios.post(`http://localhost:3001/api/auth/${endpoint}`, payload, {
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         withCredentials: true,
-        
       });
 
-      console.log('✅ Auth response:', res.data);
+      // ✅ cookie is now set -> rehydrate /me -> Navbar flips to Logout immediately
+      await refresh();
 
-      navigate('/', { state: { user: res.data.user } });
+      // ✅ no need to pass user via state anymore
+      navigate('/', { replace: true });
     } catch (err) {
       console.error('❌ Error:', err);
     }
@@ -74,13 +73,10 @@ function LoginForm() {
               className="form-input"
               {...register('confirmPassword', {
                 required: 'Please confirm your password',
-                validate: (value) => value === watch('password') || 'Passwords do not match',
+                validate: value => value === watch('password') || 'Passwords do not match',
               })}
             />
-
-            {errors.confirmPassword && (
-              <p className="error-text">{errors.confirmPassword.message}</p>
-            )}
+            {errors.confirmPassword && <p className="error-text">{errors.confirmPassword.message}</p>}
           </>
         )}
 
